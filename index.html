@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GAME + ERROR V2 (SMART AUTO)</title>
+<style>
+/* --- Main Page Styles (Dark Theme) --- */
+:root {
+  --gold-gradient: linear-gradient(135deg, #FFD700 0%, #FFB347 100%);
+  --bg: #000;
+}
+body { margin:0; padding:0; background: var(--bg); font-family: sans-serif; height: 100vh; overflow: hidden; }
+
+/* Iframe for Game */
+#gameFrame { width: 100%; height: 100%; border: 0; position: fixed; inset: 0; z-index: 1; }
+
+/* Container for ERROR Page (Hidden by default) */
+#errorPanel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #081018; /* Dark Blue BG */
+    z-index: 10;
+    display: none; 
+}
+#errorFrame { width: 100%; height: 100%; border: 0; }
+
+/* --- Control Buttons (Main Page) --- */
+button {
+  position: fixed; top: 20px; right: 20px;
+  border: none; border-radius: 10px; padding: 12px 20px;
+  background: var(--gold-gradient); color: #000;
+  font-weight: bold; cursor: pointer; z-index: 100;
+  box-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+  transition: transform 0.2s;
+}
+button:active { transform: scale(0.95); }
+
+/* Visibility Classes */
+.hidden { display: none !important; }
+
+/* Modal */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.8);
+  display: none; align-items: center; justify-content: center; z-index: 200;
+}
+.modal-box {
+  background: #fff; padding: 20px; border-radius: 10px; text-align: center; width: 280px;
+}
+.modal-box button { position: static; width: 100%; margin-top: 10px; }
+
+</style>
+</head>
+<body>
+
+<iframe id="gameFrame" src="https://www.777bigwingame.cc/#/register?invitationCode=52651649234"></iframe>
+
+<div id="errorPanel">
+  <iframe id="errorFrame" srcdoc='
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERROR V2 SMART-AUTO</title>
+    <style>
+        /* --- BLUE UI STYLES --- */
+        body { 
+            font-family: Arial, sans-serif; 
+            background-color: #081018; 
+            color: #cceeff; 
+            margin: 0; 
+            padding: 20px; 
+            text-align: center; 
+        }
+        #mainApp { 
+            max-width: 600px; 
+            margin: auto; 
+            background: #101c26; 
+            padding: 20px; 
+            border-radius: 10px; 
+            box-shadow: 0 0 20px rgba(0, 204, 255, 0.5); 
+            border: 2px solid #00aaff; 
+            position: relative;
+        } 
+        h1 { 
+            font-size: 24px; 
+            color: #00ccff; 
+            text-transform: uppercase; 
+            margin-bottom: 20px; 
+            text-shadow: 0 0 5px #00ccff;
+        }
+        .card { 
+            background: #182836; 
+            padding: 15px; 
+            border-radius: 10px; 
+            margin-bottom: 15px; 
+            border: 1px solid #00aaff; 
+            text-align: left; 
+        }
+        .card h2 { 
+            font-size: 18px; 
+            color: #00ccff; 
+            margin: 0 0 10px 0; 
+        }
+        .stat { 
+            display: flex; 
+            justify-content: space-between; 
+            font-weight: bold; 
+            padding: 8px; 
+            background: #203a4d; 
+            border-radius: 5px; 
+            margin-bottom: 5px; 
+        }
+        
+        .history-table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px; 
+            text-align: center; 
+        }
+        .history-table th { 
+            background: #00aaff; 
+            color: #000; 
+            padding: 8px; 
+            font-size: 14px;
+        } 
+        .history-table td { 
+          padding: 8px; 
+          border-bottom: 1px solid #00aaff; 
+          text-align: center;
+          font-size: 14px; 
+          vertical-align: middle;
+        }
+        
+        #currentResult {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #ffe600; 
+            text-shadow: 0 0 5px #ff7e00;
+        }
+
+        .win { color: #00ccff; font-weight: bold; }
+        .loss { color: #ff6666; font-weight: bold; } 
+        .pending { color: #888; font-style: italic; }
+
+        /* Control Button Base Style */
+        .control-btn {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            border: 2px solid #00ccff; 
+            background: #00aaff; 
+            color: #000; 
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            box-sizing: border-box;
+            transition: background 0.2s, opacity 0.2s;
+        }
+        .control-btn:active:not(:disabled) { transform: scale(0.98); }
+
+        .control-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.5;
+            background: #444 !important;
+            border-color: #666 !important;
+            color: #ccc !important;
+        }
+
+        /* --- 6 MODES COLORS --- */
+        .mode-1 { background: #00aaff !important; border-color: #00ccff !important; color: #000 !important; } /* Blue */
+        .mode-2 { background: #ff7e00 !important; border-color: #ff5500 !important; color: #000 !important; } /* Orange */
+        .mode-3 { background: #9b4dca !important; border-color: #b066df !important; color: #fff !important; } /* Purple */
+        .mode-4 { background: #ff3333 !important; border-color: #ff6666 !important; color: #fff !important; } /* Red */
+        .mode-5 { background: #00cc66 !important; border-color: #33ff99 !important; color: #000 !important; } /* Green */
+        .mode-6 { background: #ff007f !important; border-color: #ff3399 !important; color: #fff !important; } /* Hot Pink */
+
+        /* Auto System */
+        .auto-system-off {
+            background: #333 !important;
+            border-color: #666 !important;
+            color: #ccc !important;
+        }
+        .auto-system-on {
+            background: #4CAF50 !important; 
+            border-color: #8BC34A !important;
+            color: #000 !important;
+        }
+        
+        /* --- LOADING OVERLAY --- */
+        #loadingOverlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(16, 28, 38, 0.95); 
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            border-radius: 10px;
+            z-index: 50;
+        }
+        
+        .data-stream {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .data-stream::before {
+            content: ">> ANALYZING";
+            position: absolute;
+            top: -20px;
+            color: #00ccff; 
+            font-size: 14px;
+            letter-spacing: 2px;
+            animation: blink 1s step-start infinite;
+        }
+        
+        .bar {
+            width: 10px;
+            height: 100%;
+            background: #00ccff; 
+            border-radius: 3px;
+            animation: loadingBar 1.5s ease-in-out infinite;
+        }
+        .bar:nth-child(2) { animation-delay: 0.2s; background: #ffe600; }
+        .bar:nth-child(3) { animation-delay: 0.4s; }
+        .bar:nth-child(4) { animation-delay: 0.6s; background: #ff7e00; }
+        .bar:nth-child(5) { animation-delay: 0.8s; }
+
+        @keyframes loadingBar {
+            0%, 100% { transform: scaleY(0.2); opacity: 0.5; }
+            50% { transform: scaleY(1); opacity: 1; }
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+    </style>
+</head>
+<body>
+    <div id="mainApp">
+        <h1>ZWE AI PRO HACK TOOL</h1>
+        
+        <div id="loadingOverlay">
+            <div class="data-stream">
+                <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            </div>
+            <p style="color:#cceeff; font-weight:bold;">Finding Best Winning Mode...</p>
+        </div>
+
+        <div class="card">
+            <h2> Period: <span id="currentPeriod">Loading...</span></h2>
+            <h2> Prediction: <span id="currentResult">...</span></h2>
+            <button id="modeBtn" class="control-btn mode-1" onclick="initiateModeChange()">MODE (1)</button>
+            <button id="autoSystemBtn" class="control-btn auto-system-off" onclick="toggleAutoSystem()">AUTO SYSTEM (OFF)</button>
+        </div>
+
+        <div class="card">
+            <h2>Analysis Stats</h2>
+            <div class="stat"><span>Win Count</span><span id="totalWins">0</span></div>
+            <div class="stat"><span>Loss Count</span><span id="totalLosses">0</span></div>
+            <div class="stat"><span>Accuracy</span><span id="accuracy">0%</span></div>
+        </div>
+
+        <div class="card">
+            <h2>History</h2>
+            <table class="history-table">
+                <thead><tr><th>Period</th><th>Pred</th><th>Result</th><th>Status</th></tr></thead>
+                <tbody id="historyTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        // Data Structure
+        let historyData = [];
+        let lastFetchedPeriod = null;
+        let currentMode = 1; 
+        let isChangingMode = false; 
+        let isAutoSystemOn = false; 
+        let lastAutoSwapPeriod = null; 
+        let targetBestMode = null; 
+
+        // API Call
+        async function fetchGameResult() {
+            try {
+                let res = await fetch("https://api.bigwinqaz.com/api/webapi/GetNoaverageEmerdList", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ pageSize: 10, pageNo: 1, typeId: 1, language: 0, random: "4a0522c6ecd8410496260e686be2a57c", signature: "334B5E70A0C9B8918B0B15E517E2069C", timestamp: Math.floor(Date.now() / 1000) })
+                });
+                let data = await res.json();
+                return data?.data?.list?.[0] || null;
+            } catch (e) { return null; }
+        }
+
+        // --- PREDICTION LOGIC START ---
+        
+        function mode1_Alternating(lastNum) {
+            if (lastNum === null) return "SMALL"; 
+            return (lastNum >= 5) ? "SMALL" : "BIG"; 
+        }
+
+        function mode2_OddEven(lastNum) {
+            if (lastNum === null) return "SMALL"; 
+            return (lastNum % 2 !== 0) ? "BIG" : "SMALL";
+        }
+
+        function mode3_Specific(lastNum) {
+            if (lastNum === null) return "SMALL";
+            if (lastNum >= 1 && lastNum <= 4) {
+                return "SMALL";
+            } else {
+                return "BIG";
+            }
+        }
+
+        function mode4_Inverse(lastNum) {
+            if (lastNum === null) return "SMALL";
+            return (lastNum >= 5) ? "BIG" : "SMALL";
+        }
+
+        function mode5_Divisible(lastNum) {
+            if (lastNum === null) return "SMALL";
+            if (lastNum % 2 === 0) {
+                return "SMALL";
+            } else {
+                return "BIG";
+            }
+        }
+
+        function mode6_Custom(lastNum) {
+            if (lastNum === null) return "SMALL";
+            // Custom Logic: 1, 4, 7, 0 -> SMALL, Else -> BIG
+            if (lastNum === 1 || lastNum === 4 || lastNum === 7 || lastNum === 0) {
+                return "SMALL";
+            } else {
+                return "BIG";
+            }
+        }
+        
+        function getPrediction(mode, seedNumber) {
+            switch(mode) {
+                case 1: return mode1_Alternating(seedNumber);
+                case 2: return mode2_OddEven(seedNumber);
+                case 3: return mode3_Specific(seedNumber);
+                case 4: return mode4_Inverse(seedNumber);
+                case 5: return mode5_Divisible(seedNumber);
+                case 6: return mode6_Custom(seedNumber);
+                default: return "SMALL"; 
+            }
+        }
+
+        // --- FIND BEST WINNING MODE (Helper for general stats) ---
+        function findBestMode() {
+            let bestMode = 1;
+            let maxWins = -1;
+            let checkLimit = Math.min(historyData.length, 20); 
+
+            for (let m = 1; m <= 6; m++) {
+                let currentWins = 0;
+                for (let i = 0; i < checkLimit; i++) {
+                    let item = historyData[i];
+                    if (item.seedNum !== null && item.result !== null) {
+                        let pred = getPrediction(m, item.seedNum);
+                        if (pred === item.result) {
+                            currentWins++;
+                        }
+                    }
+                }
+                
+                if (currentWins > maxWins) {
+                    maxWins = currentWins;
+                    bestMode = m;
+                }
+            }
+            return bestMode;
+        }
+
+        // --- MODE CHANGE & AUTO SYSTEM ---
+        
+        function initiateModeChange() {
+            if (isChangingMode) return; 
+            
+            isChangingMode = true;
+            let overlay = document.getElementById("loadingOverlay");
+            
+            let seconds = 2; 
+            overlay.style.display = "flex"; 
+
+            let timer = setInterval(() => {
+                seconds--;
+                if (seconds <= 0) {
+                    clearInterval(timer);
+                    overlay.style.display = "none"; 
+                    toggleMode(); 
+                    isChangingMode = false;
+                }
+            }, 1000); 
+        }
+
+        function toggleMode() {
+            if (targetBestMode !== null) {
+                currentMode = targetBestMode;
+                targetBestMode = null; 
+            } else {
+                currentMode = (currentMode % 6) + 1; 
+            }
+            
+            let btn = document.getElementById("modeBtn");
+            btn.innerText = `MODE (${currentMode})`;
+            btn.classList.remove("mode-1", "mode-2", "mode-3", "mode-4", "mode-5", "mode-6");
+            btn.classList.add(`mode-${currentMode}`);
+
+            recalculateHistory();
+            
+            if(historyData.length > 0) {
+                document.getElementById("currentResult").innerText = historyData[0].prediction;
+            }
+            updateUI(); 
+        }
+        
+        function toggleAutoSystem() {
+            isAutoSystemOn = !isAutoSystemOn;
+            document.getElementById("modeBtn").disabled = isAutoSystemOn;
+
+            let btn = document.getElementById("autoSystemBtn");
+            btn.innerText = `AUTO SYSTEM (${isAutoSystemOn ? "ON" : "OFF"})`;
+            btn.classList.remove("auto-system-off", "auto-system-on");
+            btn.classList.add(isAutoSystemOn ? "auto-system-on" : "auto-system-off");
+
+            if(isAutoSystemOn) checkAutoModeChange();
+        }
+        
+        // *** UPDATED AUTO LOGIC: 2 LOSSES -> SWITCH TO 2 WINS ***
+        function checkAutoModeChange() {
+            if (!isAutoSystemOn) return;
+
+            // Get games that have a result (Win or Loss)
+            let completedGames = historyData.filter(item => item.status === "WIN" || item.status === "LOSS");
+            
+            // Need at least 2 completed games to check for consecutive losses
+            if (completedGames.length < 2) return; 
+
+            let latestGame = completedGames[0]; 
+            let previousGame = completedGames[1];
+
+            // Prevent swapping multiple times for the same period
+            if (lastAutoSwapPeriod === latestGame.period) return;
+
+            // Check if CURRENT Mode lost 2 times in a row
+            if (latestGame.status === "LOSS" && previousGame.status === "LOSS") {
+                
+                // Now find a mode that would have WON these last 2 times
+                let bestAlternativeMode = null;
+
+                // Loop through all 6 modes
+                for (let m = 1; m <= 6; m++) {
+                    if (m === currentMode) continue; // Skip the current losing mode
+
+                    // Check prediction for the latest game
+                    let pred1 = getPrediction(m, latestGame.seedNum);
+                    let isWin1 = (pred1 === latestGame.result);
+
+                    // Check prediction for the previous game
+                    let pred2 = getPrediction(m, previousGame.seedNum);
+                    let isWin2 = (pred2 === previousGame.result);
+
+                    // If this mode would have won BOTH times
+                    if (isWin1 && isWin2) {
+                        bestAlternativeMode = m;
+                        break; // Stop searching, we found a good one
+                    }
+                }
+
+                // If we found a mode that won the last 2 times, switch to it
+                if (bestAlternativeMode !== null) {
+                    lastAutoSwapPeriod = latestGame.period; 
+                    targetBestMode = bestAlternativeMode; 
+                    initiateModeChange(); 
+                }
+            }
+        }
+        
+        function recalculateHistory() {
+            historyData.forEach(item => {
+                if (item.seedNum !== null) {
+                    let newPred = getPrediction(currentMode, item.seedNum);
+                    item.prediction = newPred;
+                    if(item.result) {
+                        item.status = (item.prediction === item.result) ? "WIN" : "LOSS";
+                    }
+                }
+            });
+        }
+
+        // --- CORE LOOP ---
+        async function update() {
+            let latest = await fetchGameResult();
+            if (!latest) return;
+
+            let currentLatestNumber = Number(latest.number);
+            let currentLatestIssue = latest.issueNumber;
+            
+            let resultUpdated = false;
+
+            if (currentLatestIssue !== lastFetchedPeriod) {
+                if (lastFetchedPeriod) {
+                   checkWinLoss(currentLatestIssue, currentLatestNumber); 
+                   resultUpdated = true;
+                }
+                
+                lastFetchedPeriod = currentLatestIssue;
+                let nextPeriod = (BigInt(currentLatestIssue) + 1n).toString();
+                
+                let prediction = getPrediction(currentMode, currentLatestNumber);
+
+                historyData.unshift({ 
+                    period: nextPeriod, 
+                    prediction: prediction, 
+                    result: null, 
+                    status: "Pending", 
+                    seedNum: currentLatestNumber, 
+                    actualNum: null 
+                });
+                
+                if(historyData.length > 20) historyData.pop();
+            } 
+            else if (historyData.length === 0) {
+                lastFetchedPeriod = currentLatestIssue;
+                let nextPeriod = (BigInt(currentLatestIssue) + 1n).toString();
+                let prediction = getPrediction(currentMode, currentLatestNumber);
+                
+                historyData.unshift({ 
+                    period: nextPeriod, 
+                    prediction: prediction, 
+                    result: null, 
+                    status: "Pending", 
+                    seedNum: currentLatestNumber,
+                    actualNum: null 
+                });
+            }
+            
+            if(historyData.length > 0) {
+                document.getElementById("currentPeriod").innerText = historyData[0].period;
+                document.getElementById("currentResult").innerText = historyData[0].prediction;
+            }
+            
+            if (resultUpdated) {
+                checkAutoModeChange();
+            }
+            
+            updateUI();
+        }
+
+        function checkWinLoss(issue, number) {
+            let actualResult = number >= 5 ? "BIG" : "SMALL"; 
+            
+            historyData.forEach(item => {
+                if (item.period === issue) {
+                    item.result = actualResult; 
+                    item.actualNum = number; 
+                    item.status = (item.prediction === actualResult) ? "WIN" : "LOSS";
+                }
+            });
+        }
+
+        function updateUI() {
+            let wins = historyData.filter(x => x.status === "WIN").length;
+            let losses = historyData.filter(x => x.status === "LOSS").length;
+            let total = wins + losses;
+            
+            document.getElementById("totalWins").innerText = wins;
+            document.getElementById("totalLosses").innerText = losses;
+            document.getElementById("accuracy").innerText = total ? ((wins/total)*100).toFixed(0)+"%" : "0%";
+
+            let table = document.getElementById("historyTable");
+            table.innerHTML = "";
+            historyData.slice(0, 10).forEach(item => {
+                let cls = item.status === "WIN" ? "win" : (item.status === "LOSS" ? "loss" : "pending");
+                let resultText = item.result ? item.result : "-";
+                let statusText = item.status === "Pending" ? "..." : item.status;
+                let displayPeriod = item.period.slice(-5);
+                
+                table.innerHTML += `<tr>
+                    <td>${displayPeriod}</td>
+                    <td>${item.prediction}</td>
+                    <td>${resultText}</td>
+                    <td class="${cls}">${statusText}</td>
+                </tr>`;
+            });
+            
+            let modeBtn = document.getElementById("modeBtn");
+            if (!modeBtn.classList.contains(`mode-${currentMode}`)) {
+                 modeBtn.classList.remove("mode-1", "mode-2", "mode-3", "mode-4", "mode-5", "mode-6");
+                 modeBtn.classList.add(`mode-${currentMode}`);
+                 modeBtn.innerText = `MODE (${currentMode})`;
+            }
+            
+            let autoBtn = document.getElementById("autoSystemBtn");
+            autoBtn.classList.remove("auto-system-off", "auto-system-on");
+            autoBtn.classList.add(isAutoSystemOn ? "auto-system-on" : "auto-system-off");
+            autoBtn.innerText = `AUTO SYSTEM (${isAutoSystemOn ? "ON" : "OFF"})`;
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+             document.getElementById("modeBtn").disabled = isAutoSystemOn;
+        });
+
+        setInterval(update, 2000); 
+        update();
+    </script>
+</body>
+</html>
+  '></iframe>
+</div>
+
+<button id="copyBtn">Copy Device ID</button>
+<button id="goBtn" class="hidden">HACK PAGE</button>
+<button id="backBtn" class="hidden">GAME PAGE</button>
+
+<div class="modal-overlay" id="infoModal">
+  <div class="modal-box">
+    <h3>Copied!</h3>
+    <p>Device ID ကို Copy ယူပြီးပါပြီ။</p>
+    <button onclick="document.getElementById('infoModal').style.display='none'">OK</button>
+  </div>
+</div>
+
+<script>
+/* --- PASSWORD LOGIN SYSTEM --- */
+const CORRECT_PASSWORD = "zwe2009";
+
+// Login UI Window (စီစဉ်မှုအသစ် - Input -> Login -> Get Password)
+const loginHTML = `
+<div id="loginSection" style="position:fixed; inset:0; background:#081018; display:flex; flex-direction:column; justify-content:center; align-items:center; z-index:3000;">
+    <div style="background:#101c26; padding:40px; border-radius:20px; border:2px solid #00ccff; text-align:center; width:300px; box-shadow:0 0 30px rgba(0,204,255,0.2);">
+        <h2 style="color:#00ccff; margin-bottom:25px; letter-spacing:2px; font-family:sans-serif;">[ ACCESS_CONTROL ]</h2>
+        
+        <input type="password" id="passInput" placeholder="ENTER PASSWORD" style="background:#000; border:1px solid #00ccff; color:#00ccff; padding:12px; width:100%; margin-bottom:15px; text-align:center; border-radius:8px; outline:none; box-sizing:border-box;">
+        
+        <button onclick="validateLogin()" style="background:#00ccff; color:#000; border:none; padding:12px; width:100%; font-weight:bold; border-radius:8px; cursor:pointer; margin-bottom:20px; text-transform:uppercase;">LOGIN_SYSTEM</button>
+        
+        <div>
+            <a href="https://t.me/zwe114" target="_blank" style="color:#00ccff; text-decoration:none; font-size:13px; border:1px solid #00ccff; padding:8px 15px; border-radius:5px; display:inline-block; width: 85%; box-sizing: border-box;">
+                GET PASSWORD (@zwe114)
+            </a>
+        </div>
+    </div>
+</div>`;
+document.body.insertAdjacentHTML('afterbegin', loginHTML);
+
+// Login Logic အပိုင်း
+function validateLogin() {
+    const input = document.getElementById("passInput").value;
+    if (input === CORRECT_PASSWORD) {
+        document.getElementById("loginSection").style.display = "none";
+        document.getElementById("goBtn").classList.remove("hidden");
+        if(document.getElementById("copyBtn")) document.getElementById("copyBtn").style.display = "none";
+        if(document.getElementById("infoModal")) document.getElementById("infoModal").style.display = "none";
+    } else {
+        alert("Password မှားယွင်းနေပါသည်။");
+    }
+}
+
+// ခလုတ်များ ချိတ်ဆက်ခြင်း
+document.getElementById("goBtn").onclick = () => {
+    document.getElementById("errorPanel").style.display = "block"; 
+    document.getElementById("goBtn").classList.add("hidden");
+    document.getElementById("backBtn").classList.remove("hidden");
+};
+
+document.getElementById("backBtn").onclick = () => {
+    document.getElementById("errorPanel").style.display = "none"; 
+    document.getElementById("goBtn").classList.remove("hidden");
+    document.getElementById("backBtn").classList.add("hidden");
+};
+
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/vcd15cbe7772f49c399c6a5babf22c1241717689176015" integrity="sha512-ZpsOmlRQV6y907TI0dKBHq9Md29nnaEIPlkf84rnaERnq6zvWvPUqr2ft8M1aS28oN72PdrCzSjY4U6VaAw1EQ==" data-cf-beacon='{"version":"2024.11.0","token":"d3c8ff42add0421b88e08916b7deec98","r":1,"server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
